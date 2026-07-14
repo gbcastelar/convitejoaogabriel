@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão Especial — Aniversário do João Gabriel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Anton&family=Space+Mono:wght@400;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#111b30;
+    --night-2:#182a4d;
+    --spidey-red:#d81b3f;
+    --spidey-red-2:#9c1129;
+    --web-blue:#2f74e0;
+    --web-white:#f2f4f9;
+    --goblin-green:#3f8f2b;
+    --goblin-glow:#7bd85a;
+    --gold:#f7c04a;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    background:var(--night);
+    color:var(--web-white);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    width:100%;
+  }
+  .display{font-family:'Bangers',cursive;letter-spacing:1px;}
+  .mono{font-family:'Space Mono',monospace;}
+
+  /* ---------- BACKGROUND ---------- */
+  .sky{
+    position:fixed;inset:0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(47,116,224,0.32), transparent 45%),
+      radial-gradient(ellipse at 80% 0%, rgba(216,27,63,0.24), transparent 40%),
+      linear-gradient(180deg, #0c1428 0%, #142242 55%, #182a4d 100%);
+    z-index:0;
+  }
+  .stars{position:fixed;inset:0;z-index:0;opacity:.6;}
+  .web-corner{
+    position:fixed;top:-40px;left:-40px;width:220px;height:220px;
+    opacity:.18;z-index:1;pointer-events:none;
+  }
+  .web-corner.right{left:auto;right:-40px;top:auto;bottom:-40px;transform:rotate(180deg);}
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:32px 20px 80px;}
+
+  header.hero{text-align:center;padding:18px 0 8px;}
+  .eyebrow{
+    display:inline-block;
+    font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--gold);border:1px solid rgba(242,177,52,.5);
+    padding:5px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  h1.title{
+    font-family:'Anton','Bangers',cursive;
+    font-size:clamp(34px,9.5vw,78px);
+    margin:0 0 6px;line-height:0.92;
+    letter-spacing:1px;
+    color:var(--web-white);
+    font-style:italic;
+    transform:skew(-4deg);
+    -webkit-text-stroke:2px #05070d;
+    text-shadow:
+      3px 3px 0 #05070d,
+      -2px 0 0 #05070d,
+      2px -2px 0 #05070d,
+      0 6px 0 var(--spidey-red-2),
+      0 0 30px rgba(200,16,46,.45);
+  }
+  h1.title .accent{
+    color:var(--spidey-red);
+    -webkit-text-stroke:2.5px var(--web-white);
+    text-shadow:
+      3px 3px 0 #05070d,
+      0 7px 0 #6b0716,
+      0 0 34px rgba(200,16,46,.55);
+  }
+  .subtitle{font-size:clamp(15px,3vw,19px);color:#b9c3dd;max-width:560px;margin:8px auto 0;}
+  .name-badge{
+    display:inline-block;margin-top:16px;
+    font-family:'Bangers',cursive;font-size:clamp(22px,5vw,30px);
+    color:var(--night);background:var(--gold);
+    padding:6px 22px;border-radius:8px;
+    transform:rotate(-2deg);
+    box-shadow:0 6px 0 rgba(0,0,0,.35);
+  }
+
+  /* ---------- MISSION CARD (game) ---------- */
+  .mission-card{
+    margin-top:34px;border-radius:22px;
+    background:linear-gradient(180deg, rgba(24,38,68,.92), rgba(15,22,40,.95));
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    padding:22px 18px 26px;position:relative;overflow:hidden;
+  }
+  .mission-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+  .mission-head h2{
+    font-family:'Anton','Bangers',cursive;font-size:24px;margin:0;
+    color:var(--web-white);letter-spacing:.5px;font-style:italic;
+    -webkit-text-stroke:1px #05070d;
+    text-shadow:2px 2px 0 #05070d, 0 4px 0 var(--spidey-red-2);
+  }
+  .counter{
+    font-family:'Space Mono',monospace;font-size:13px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+    padding:6px 12px;border-radius:8px;
+  }
+  .counter b{color:var(--gold);}
+
+  .stage{
+    position:relative;
+    height:340px;border-radius:16px;
+    background:
+      linear-gradient(180deg, rgba(20,32,58,0) 0%, rgba(20,32,58,.88) 85%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 40px);
+    background-color:#16223f;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.09);
+  }
+  @media (max-width:480px){
+    .stage{ height:300px; }
+  }
+  .buildings{position:absolute;bottom:0;left:0;right:0;height:100%;}
+  svg.city{width:100%;height:100%;display:block;}
+
+  .avatar{
+    position:absolute; width:52px;height:64px;
+    transform:translate(-50%,-100%);
+    transition:left 1.05s cubic-bezier(.3,.85,.35,1.1), top 1.05s cubic-bezier(.3,.85,.35,1.1);
+    z-index:5; filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));
+    transform-origin:50% 90%;
+  }
+  .avatar svg{width:100%;height:100%;overflow:visible;}
+  .avatar.jumping{ animation: jumpArc 1.05s ease-in-out; }
+  @keyframes jumpArc{
+    0%   { transform:translate(-50%,-100%) translateY(0) rotate(0deg) scaleX(1); }
+    18%  { transform:translate(-50%,-100%) translateY(-8px) rotate(-8deg) scaleX(1); }
+    45%  { transform:translate(-50%,-100%) translateY(-92px) rotate(8deg) scaleX(-1); }
+    55%  { transform:translate(-50%,-100%) translateY(-96px) rotate(14deg) scaleX(-1); }
+    80%  { transform:translate(-50%,-100%) translateY(-30px) rotate(4deg) scaleX(-1); }
+    92%  { transform:translate(-50%,-100%) translateY(4px) rotate(-4deg) scaleX(1); }
+    100% { transform:translate(-50%,-100%) translateY(0) rotate(0deg) scaleX(1); }
+  }
+  .avatar .arm-shoot{ transform-origin:60px 34px; animation:armShoot 1.05s ease-in-out; }
+  @keyframes armShoot{
+    0%,100%{ transform:rotate(0deg); }
+    20%{ transform:rotate(-55deg); }
+    50%{ transform:rotate(-20deg); }
+  }
+  .avatar .leg-l, .avatar .leg-r{ transform-origin:44px 78px; }
+  .avatar.jumping .leg-l{ animation:legTuckL 1.05s ease-in-out; }
+  .avatar.jumping .leg-r{ animation:legTuckR 1.05s ease-in-out; }
+  @keyframes legTuckL{ 0%,100%{transform:rotate(0deg);} 45%,55%{transform:rotate(35deg) translateX(-4px);} }
+  @keyframes legTuckR{ 0%,100%{transform:rotate(0deg);} 45%,55%{transform:rotate(-35deg) translateX(4px);} }
+
+  .goblin{ display:none; }
+
+  .dest-star{
+    position:absolute; width:46px;height:46px;
+    transform:translate(-50%,-50%);
+    z-index:6; filter:drop-shadow(0 0 10px rgba(247,192,74,.65));
+    animation:starPulse 1.6s ease-in-out infinite;
+  }
+  .dest-star svg{width:100%;height:100%;}
+  @keyframes starPulse{
+    0%,100%{ transform:translate(-50%,-50%) scale(1); }
+    50%{ transform:translate(-50%,-50%) scale(1.16); }
+  }
+  .dest-star.reached{ animation:starBurst .6s ease-out forwards; }
+  @keyframes starBurst{
+    0%{ transform:translate(-50%,-50%) scale(1.16); }
+    50%{ transform:translate(-50%,-50%) scale(1.8); filter:drop-shadow(0 0 24px rgba(247,192,74,.95)); }
+    100%{ transform:translate(-50%,-50%) scale(1.3); }
+  }
+
+  .dest-reveal{
+    position:absolute; z-index:7;
+    background:rgba(10,16,30,.94); border:1px solid rgba(247,192,74,.55);
+    border-radius:12px; padding:10px 14px;
+    box-shadow:0 10px 26px rgba(0,0,0,.45);
+    opacity:0; transform:translate(-50%,-6px) scale(.9);
+    transition:all .4s ease; pointer-events:none;
+    min-width:170px; text-align:left;
+  }
+  .dest-reveal.show{ opacity:1; transform:translate(-50%,-16px) scale(1); }
+  .dest-reveal .sign-title{
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:5px;
+  }
+  .dest-reveal .sign-line{ font-size:12.5px; color:var(--web-white); margin:2px 0; }
+
+  .web-line{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:6;}
+  .web-line path{
+    stroke:var(--web-white); stroke-width:2; fill:none;
+    stroke-dasharray:6 6; opacity:0;
+  }
+  .web-line path.fire{ animation: dashmove .55s linear forwards, fadein .1s linear forwards; }
+  @keyframes dashmove{ from{stroke-dashoffset:240;} to{stroke-dashoffset:0;} }
+  @keyframes fadein{ to{opacity:.9;} }
+
+  .impact{
+    position:absolute; width:70px;height:70px; transform:translate(-50%,-50%) scale(0);
+    z-index:7; pointer-events:none;
+  }
+  .impact.pop{ animation:pop .5s ease-out forwards; }
+  @keyframes pop{ 0%{transform:translate(-50%,-50%) scale(0);opacity:1;} 60%{transform:translate(-50%,-50%) scale(1.15);opacity:1;} 100%{transform:translate(-50%,-50%) scale(1.4);opacity:0;} }
+
+  .toast{
+    position:absolute; left:50%; top:14px; transform:translate(-50%,-14px);
+    background:rgba(7,11,22,.92); border:1px solid var(--gold);
+    color:var(--gold); font-family:'Space Mono',monospace; font-size:12.5px;
+    padding:8px 14px; border-radius:8px; opacity:0; transition:all .35s ease;
+    z-index:9; text-align:center; max-width:88%;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+
+  .actions{display:flex;justify-content:center;margin-top:18px;}
+  .btn{
+    font-family:'Bangers',cursive; letter-spacing:1px; font-size:20px;
+    color:var(--web-white); background:linear-gradient(180deg, var(--spidey-red), var(--spidey-red-2));
+    border:none; padding:14px 34px; border-radius:12px; cursor:pointer;
+    box-shadow:0 6px 0 #6b0716, 0 10px 24px rgba(200,16,46,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(4px); box-shadow:0 2px 0 #6b0716, 0 4px 14px rgba(200,16,46,.35);}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+  .btn.secondary{background:linear-gradient(180deg, var(--web-blue), #123f87); box-shadow:0 6px 0 #0b2a5c,0 10px 24px rgba(28,95,201,.35);}
+
+  .hint{text-align:center;color:#8b96b8;font-size:13px;margin-top:10px;}
+
+  /* ---------- INFO / DETAILS ---------- */
+  .details{
+    margin-top:32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:14px;
+  }
+  .detail{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+    border-radius:14px; padding:16px; text-align:center;
+  }
+  .detail .icon{font-size:26px;}
+  .detail .label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8b96b8;margin-top:6px;}
+  .detail .value{font-family:'Bangers',cursive;font-size:20px;color:var(--web-white);margin-top:3px;}
+
+  footer{text-align:center;margin-top:38px;color:#5f6a8a;font-size:12px;}
+  footer b{color:#8b96b8;}
+
+  /* ---------- WIN OVERLAY ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(8,12,24,.82); backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .5s ease;
+    padding:20px; overflow-y:auto;
+  }
+  .overlay.show{opacity:1;pointer-events:auto;}
+  .win-card{
+    max-width:460px;width:100%;
+    max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px);
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    margin:auto;
+    background:linear-gradient(180deg, rgba(18,30,58,.98), rgba(11,17,32,.98));
+    border:1px solid rgba(242,177,52,.4);
+    border-radius:22px; padding:30px 26px 26px; text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+    transform:scale(.85) translateY(20px); transition:transform .5s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .overlay.show .win-card{transform:scale(1) translateY(0);}
+  .win-stamp{
+    display:inline-block; font-family:'Bangers',cursive; font-size:14px; letter-spacing:3px;
+    color:var(--night); background:var(--gold); padding:5px 16px; border-radius:999px;
+    margin-bottom:14px; transform:rotate(-3deg);
+  }
+  .win-card h3{
+    font-family:'Anton','Bangers',cursive;font-size:30px;margin:0 0 8px;
+    color:var(--web-white);font-style:italic;letter-spacing:.5px;
+    -webkit-text-stroke:1.5px #05070d;
+    text-shadow:2px 2px 0 #05070d, 0 5px 0 var(--spidey-red-2);
+  }
+  .win-card p{color:#c3cce3;font-size:14.5px;line-height:1.5;margin:0 0 18px;}
+  .win-card .party-line{font-family:'Space Mono',monospace;font-size:13px;color:#b9c3dd;margin:4px 0;}
+  .win-card .party-line b{color:var(--gold);}
+  .wa-btn{
+    display:inline-flex; align-items:center; gap:10px; justify-content:center;
+    width:100%; margin-top:16px; text-decoration:none;
+    font-family:'Bangers',cursive; letter-spacing:1px; font-size:19px;
+    color:#07110a; background:linear-gradient(180deg, #3ddc65, #1fa54a);
+    padding:14px 20px; border-radius:12px;
+    box-shadow:0 6px 0 #0e5c28, 0 10px 24px rgba(31,165,74,.35);
+  }
+  .close-x{
+    position:absolute; top:14px; right:18px; background:none;border:none;
+    color:#8b96b8;font-size:22px;cursor:pointer;
+  }
+  .win-card{position:relative;}
+
+  /* ---------- START SCREEN ---------- */
+  .start-card{max-width:480px;text-align:center;padding:36px 26px 32px;}
+  .start-title{font-size:clamp(28px,7.5vw,52px);margin:14px 0 10px;}
+  .start-sub{color:#c3cce3;font-size:14.5px;line-height:1.55;margin:0 0 26px;}
+  .start-btn{
+    font-size:22px; padding:16px 24px; width:100%;
+    animation:pulseBtn 1.6s ease-in-out infinite;
+  }
+  @media (max-width:420px){
+    .start-card{padding:26px 18px 24px;}
+    .start-sub{font-size:13.5px;}
+    .eyebrow{font-size:10.5px;padding:4px 10px;}
+  }
+  @keyframes pulseBtn{
+    0%,100%{ transform:scale(1); box-shadow:0 6px 0 #6b0716, 0 10px 24px rgba(200,16,46,.35); }
+    50%{ transform:scale(1.045); box-shadow:0 6px 0 #6b0716, 0 14px 30px rgba(200,16,46,.55); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .avatar,.web-line path,.impact,.win-card,.overlay{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div class="overlay show" id="startScreen">
+  <div class="win-card start-card">
+    <span class="eyebrow">Convocação de Emergência • Vingadores</span>
+    <h1 class="title start-title">CONVITE<br><span class="accent">PARA&nbsp;OS&nbsp;VINGADORES</span></h1>
+    <p class="start-sub">Missão: ajudar o Homem-Aranha a chegar no aniversário do <b>João Gabriel</b>. Prepare-se, herói!</p>
+    <button class="btn start-btn" id="startBtn">INICIAR A MISSÃO</button>
+  </div>
+</div>
+
+<div class="sky"></div>
+<svg class="stars" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Convocação de Emergência • Vingadores</span>
+    <h1 class="title">CONVITE<br><span class="accent">PARA&nbsp;OS&nbsp;VINGADORES</span></h1>
+    <p class="subtitle">Missão: ajudar o Homem-Aranha a chegar no aniversário do João Gabriel. Lance teias pela cidade e conclua a missão!</p>
+    <div class="name-badge">🕸️ João Gabriel completa 4 anos 🕸️</div>
+  </header>
+
+  <section class="mission-card">
+    <div class="mission-head">
+      <h2>🕷️ Operação: Chegar ao Terraço</h2>
+      <div class="counter mono">Tentativa <b id="attemptNum">0</b>/3</div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="buildings">
+        <svg class="city" id="citySvg" viewBox="0 0 800 260" preserveAspectRatio="none"></svg>
+      </div>
+      <svg class="web-line" id="webLine" viewBox="0 0 800 260" preserveAspectRatio="none"></svg>
+      <div class="avatar" id="avatar" style="left:8%; top:88%;">
+        <svg viewBox="0 0 100 120">
+          <!-- back leg -->
+          <g class="leg-r">
+            <path d="M62 78 L74 100 L70 112 L58 110 L64 92 Z" fill="#1c5fc9" stroke="#05070d" stroke-width="2"/>
+          </g>
+          <!-- front leg -->
+          <g class="leg-l">
+            <path d="M50 78 L38 100 L42 112 L54 110 L52 92 Z" fill="#c8102e" stroke="#05070d" stroke-width="2"/>
+          </g>
+          <!-- torso -->
+          <path d="M40 46 L60 46 L68 78 L56 84 L44 84 L32 78 Z" fill="#1c5fc9" stroke="#05070d" stroke-width="2.5"/>
+          <path d="M40 46 L50 46 L50 84 L44 84 L32 78 Z" fill="#c8102e" stroke="none"/>
+          <path d="M40 50 L60 50 M38 58 L62 58 M36 66 L64 66" stroke="#05070d" stroke-width="1.4" opacity=".5"/>
+          <!-- back arm -->
+          <path d="M60 50 L76 58 L80 70 L72 74 L66 60 Z" fill="#1c5fc9" stroke="#05070d" stroke-width="2"/>
+          <!-- shooting arm (animated) -->
+          <g class="arm-shoot">
+            <path d="M42 50 L26 46 L18 34 L26 30 L36 44 Z" fill="#c8102e" stroke="#05070d" stroke-width="2"/>
+            <circle cx="19" cy="33" r="3" fill="#e9edf5"/>
+          </g>
+          <!-- head -->
+          <g>
+            <path d="M50 8 C36 8 28 20 30 32 C31 39 40 44 50 44 C60 44 69 39 70 32 C72 20 64 8 50 8 Z" fill="#c8102e" stroke="#05070d" stroke-width="2.5"/>
+            <path d="M50 8 L50 44 M32 16 L68 36 M68 16 L32 36 M38 10 L44 44 M62 10 L56 44" stroke="#05070d" stroke-width="1" opacity=".55"/>
+            <path d="M38 24 Q44 18 50 24 Q44 28 38 24 Z" fill="#fff" stroke="#05070d" stroke-width="1.5"/>
+            <path d="M62 24 Q56 18 50 24 Q56 28 62 24 Z" fill="#fff" stroke="#05070d" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="dest-star" id="destStar" style="left:90%; top:22%;">
+        <svg viewBox="0 0 100 100"><path d="M50 4 L61 36 L96 36 L67 56 L78 90 L50 70 L22 90 L33 56 L4 36 L39 36 Z" fill="#f7c04a" stroke="#8a5a0a" stroke-width="3"/></svg>
+      </div>
+      <div class="dest-reveal" id="destReveal" style="left:90%; top:22%;">
+        <div class="sign-title">📍 Destino</div>
+        <div class="sign-line">🏢 Condomínio Tulipas do Campo</div>
+        <div class="sign-line">🚪 Salão 2</div>
+        <div class="sign-line">⏰ 14h</div>
+      </div>
+      <div class="impact" id="impact">
+        <svg viewBox="0 0 100 100"><path d="M50 0 L60 35 L95 35 L65 55 L78 90 L50 68 L22 90 L35 55 L5 35 L40 35 Z" fill="#f2b134"/></svg>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="slingBtn">🕸️ Lançar teia!</button>
+    </div>
+    <p class="hint" id="hint">Toque no botão para o Homem-Aranha avançar rumo ao destino.</p>
+  </section>
+
+  <section class="details">
+    <div class="detail"><div class="icon">🗓️</div><div class="label">Data da missão</div><div class="value">05/09/2026</div></div>
+    <div class="detail"><div class="icon">🏢</div><div class="label">Condomínio</div><div class="value">Tulipas do Campo</div></div>
+    <div class="detail"><div class="icon">🚪</div><div class="label">Local</div><div class="value">Salão 2</div></div>
+    <div class="detail"><div class="icon">🕒</div><div class="label">Horário</div><div class="value">14h</div></div>
+  </section>
+
+  <div class="actions" style="margin-top:6px;">
+    <a class="btn secondary" id="mapBtnInline" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">📍 Ver localização no mapa</a>
+  </div>
+
+  <footer>Complete a missão acima para desbloquear a <b>confirmação de presença</b>.</footer>
+</div>
+
+<!-- WIN OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="win-card">
+    <button class="close-x" id="closeOverlay" aria-label="Fechar">×</button>
+    <div class="win-stamp">MISSÃO CUMPRIDA</div>
+    <h3>Você chegou ao destino!</h3>
+    <p>O Homem-Aranha cruzou a cidade em 3 lançamentos certeiros e chegou bem a tempo. Como recompensa, você foi convocado para a maior missão do ano:</p>
+    <p class="party-line">🎉 Aniversário de <b>João Gabriel</b> — 4 anos</p>
+    <p class="party-line">🏢 <b>Condomínio Tulipas do Campo</b> — Salão 2</p>
+    <p class="party-line">🗓️ <b>05/09/2026</b> &nbsp;•&nbsp; ⏰ <b>14h</b></p>
+    <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">📲 Confirmar presença no WhatsApp</a>
+    <a class="wa-btn" id="mapBtn" href="#" target="_blank" rel="noopener" style="margin-top:10px;background:linear-gradient(180deg, var(--web-blue), #123f87);box-shadow:0 6px 0 #0b2a5c,0 10px 24px rgba(28,95,201,.35);color:#eef2f6;">📍 Ver localização no mapa</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---------- CITY BACKGROUND ----------
+  const citySvg = document.getElementById('citySvg');
+  const buildingColors = ['#1c2c50','#182642','#22345c','#141f38'];
+  let cityHtml = '';
+  // distant skyline
+  for(let i=0;i<14;i++){
+    const x = i*60 - 10;
+    const h = 40 + (i%5)*18;
+    cityHtml += `<rect x="${x}" y="${260-h-30}" width="46" height="${h}" fill="${buildingColors[i%4]}" opacity="0.75"></rect>`;
+  }
+  citySvg.innerHTML = cityHtml;
+  // stars
+  const stars = document.querySelector('.stars');
+  let starHtml='';
+  for(let i=0;i<60;i++){
+    starHtml += `<circle cx="${Math.random()*100}%" cy="${Math.random()*60}%" r="${Math.random()*1.4+0.3}" fill="#fff" opacity="${Math.random()*0.7+0.2}"/>`;
+  }
+  stars.innerHTML = starHtml;
+
+  // ---------- GAME STATE ----------
+  const stage = document.getElementById('stage');
+  const avatar = document.getElementById('avatar');
+  const impact = document.getElementById('impact');
+  const webLine = document.getElementById('webLine');
+  const toast = document.getElementById('toast');
+  const slingBtn = document.getElementById('slingBtn');
+  const attemptNum = document.getElementById('attemptNum');
+  const hint = document.getElementById('hint');
+  const overlay = document.getElementById('overlay');
+  const destStar = document.getElementById('destStar');
+  const destReveal = document.getElementById('destReveal');
+
+  const TOTAL = 3;
+  let attempt = 0;
+  let busy = false;
+
+  // checkpoint positions in % of the stage, so the sprite never clips off-screen
+  const points = [
+    {left:'8%',  top:'88%'},
+    {left:'36%', top:'66%'},
+    {left:'64%', top:'46%'},
+    {left:'90%', top:'22%'}
+  ];
+
+  const approachMessages = [
+    '🏢 Lá na frente já dá pra ver o Condomínio Tulipas do Campo!',
+    '🚪 Quase lá! O Salão 2 está logo ali!',
+    '⏰ Chegou certinho às 14h — missão cumprida!'
+  ];
+
+  function showToast(msg, ms){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=> toast.classList.remove('show'), ms || 1800);
+  }
+
+  function fireWeb(fromPt, toPt, cb){
+    const stageRect = stage.getBoundingClientRect();
+    const fx = parseFloat(fromPt.left)/100 * stageRect.width;
+    const fy = parseFloat(fromPt.top)/100 * stageRect.height;
+    const tx = parseFloat(toPt.left)/100 * stageRect.width;
+    const ty = parseFloat(toPt.top)/100 * stageRect.height;
+    const midX = (fx + tx)/2;
+    const midY = Math.min(fy, ty) - 60;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const d = `M ${fx} ${fy} Q ${midX} ${midY} ${tx} ${ty}`;
+    path.setAttribute('d', d);
+    path.setAttribute('pathLength', '240');
+    webLine.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
+    webLine.appendChild(path);
+    requestAnimationFrame(()=> path.classList.add('fire'));
+    setTimeout(()=>{ path.remove(); if(cb) cb(); }, 600);
+  }
+
+  function moveAvatar(pt){
+    avatar.classList.remove('jumping');
+    void avatar.offsetWidth;
+    avatar.style.left = pt.left;
+    avatar.style.top = pt.top;
+    avatar.classList.add('jumping');
+    setTimeout(()=> avatar.classList.remove('jumping'), 1100);
+  }
+
+  function popImpact(pt){
+    impact.style.left = pt.left;
+    impact.style.top = pt.top;
+    impact.classList.remove('pop');
+    void impact.offsetWidth;
+    impact.classList.add('pop');
+  }
+
+  slingBtn.addEventListener('click', ()=>{
+    if(busy || attempt >= TOTAL) return;
+    busy = true;
+    slingBtn.disabled = true;
+
+    const from = points[attempt];
+    const to = points[attempt+1];
+
+    fireWeb(from, to, ()=>{
+      moveAvatar(to);
+      popImpact(to);
+      attempt++;
+      attemptNum.textContent = attempt;
+      showToast(approachMessages[attempt-1], 1800);
+
+      if(attempt < TOTAL){
+        hint.textContent = 'Cada vez mais perto! Faltam ' + (TOTAL-attempt) + ' lançamentos até o destino.';
+        busy = false;
+        slingBtn.disabled = false;
+      } else {
+        hint.textContent = 'Missão concluída!';
+        slingBtn.textContent = '✅ Missão cumprida';
+        destStar.classList.add('reached');
+        setTimeout(()=> destReveal.classList.add('show'), 350);
+        setTimeout(()=>{
+          overlay.classList.add('show');
+        }, 1400);
+      }
+    });
+  });
+
+  // ---------- START SCREEN ----------
+  const startScreen = document.getElementById('startScreen');
+  const startBtn = document.getElementById('startBtn');
+  document.body.style.overflow = 'hidden';
+  startBtn.addEventListener('click', ()=>{
+    startScreen.classList.remove('show');
+    document.body.style.overflow = '';
+    setTimeout(()=> startScreen.remove(), 600);
+  });
+
+  document.getElementById('closeOverlay').addEventListener('click', ()=>{
+    overlay.classList.remove('show');
+  });
+
+  // ---------- WHATSAPP LINK ----------
+  const phone = '5535992227666'; // 55 + DDD 35 + 99222-7666
+  const message = 'Confirmo a presença nesta missão super especial dos heróis da Marvel para comemorar o aniversário do JOÃO GABRIEL, no dia 05/09/2026. E os heróis a se apresentarem na torre dos Vingadores serão: ';
+  const waLink = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+  document.getElementById('waBtn').setAttribute('href', waLink);
+
+  // ---------- MAP LINK ----------
+  const mapQuery = encodeURIComponent('Condomínio Tulipas do Campo');
+  const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
+  document.getElementById('mapBtn').setAttribute('href', mapLink);
+  document.getElementById('mapBtnInline').setAttribute('href', mapLink);
+})();
+</script>
+</body>
+</html>
